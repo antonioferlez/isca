@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISCA</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#F6F3EA',
+        slate: '#C2CDD5',
+        navy: '#303854',
+      },
+      fontFamily: {
+        poppins: ['Poppins', 'sans-serif'],
+      }
+    }
+  }
+}
+</script>
+
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body class="font-poppins bg-cream min-h-screen">
+
+  <!-- NAVBAR -->
+  <header class="isca-header">
+    <div class="header-inner">
+      <div class="logo-group">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+        </div>
+        <span class="logo-text">ISCA</span>
+      </div>
+      <nav class="header-nav">
+        <a href="#" class="nav-link active">Repositorio</a>
+        <a href="#" class="nav-link">Materias</a>
+        <a href="#" class="nav-link">Acerca de</a>
+      </nav>
+      <button class="header-cta">Aportar documento</button>
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <div class="hero-badge">ISC Archive · TECNM · ITSF</div>
+    <h1 class="hero-title">
+      Repositorio de<br>
+      <span class="hero-accent">Ingeniería en Sistemas Computacionales</span>
+    </h1>
+    <p class="hero-sub">
+      Documentos y recursos académicos con acceso libre para todos.
+    </p>
+
+    <!-- SEARCH BAR -->
+    <div class="search-wrapper">
+      <div class="search-bar">
+        <div class="search-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </div>
+        <input
+          id="buscador"
+          type="text"
+          placeholder="Buscar documento, materia, tema..."
+          class="search-input"
+        />
+        <div class="search-divider"></div>
+        <div class="filter-icon-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+          </svg>
+        </div>
+        <select id="filtroMateria" class="filter-select">
+          <option value="Todas">Todas las materias</option>
+          <option value="Fundamentos de Investigación">Fundamentos de Investigación</option>
+          <option value="Inglés">Inglés</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- STATS ROW -->
+    <div class="stats-row">
+      <div class="stat-pill">
+        <span class="stat-dot"></span>
+        <span id="stat-docs">0 documentos</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-dot"></span>
+        <span>Acceso libre</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-dot"></span>
+        <span>Actualizado 2026</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION LABEL -->
+  <div class="section-label-row">
+    <div class="section-label-line"></div>
+    <span class="section-label-text">Documentos disponibles</span>
+    <div class="section-label-line"></div>
+  </div>
+
+
+  <!-- DOCUMENT GRID -->
+  <section id="listaDocumentos" class="docs-grid">
+  </section>
+
+
+  <!-- EMPTY STATE (hidden by default) -->
+  <div id="emptyState" class="empty-state hidden">
+    <div class="empty-icon">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+    </div>
+    <p class="empty-title">Sin resultados</p>
+    <p class="empty-sub">Intenta con otro término o materia</p>
+  </div>
+
+
+  <!-- FOOTER -->
+  <footer class="isca-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <div class="logo-icon small">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+        </div>
+        <span>ISCA</span>
+      </div>
+      <p class="footer-copy">Hecho con <svg style="display:inline-block;vertical-align:-3px;" width="15" height="15" viewBox="0 0 24 24" fill="#F6F3EA" stroke="#F6F3EA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> por <strong>@antonioferlez</strong></p>
+      <p class="footer-note">ISC Archive — Repositorio académico libre</p>
+    </div>
+  </footer>
+
+
+<script src="assets/js/buscador.js"></script>
+<script src="assets/js/descargas.js"></script>
+<script src="assets/js/estrellas.js"></script>
+<script src="assets/js/comentarios.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+[
+{
+"id":1,
+"titulo":"Fundamentos de Investigación - Investigación Documental",
+"archivo":"docs/investigacion-documental.pdf",
+"tipo":"pdf",
+"materia":"Fundamentos de Investigación"
+},
+{
+"id":2,
+"titulo":"Inglés - Modal Verbs",
+"archivo":"docs/modal-verbs.png",
+"tipo":"png",
+"materia":"Inglés"
+}
+]
